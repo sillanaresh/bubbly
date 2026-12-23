@@ -8,9 +8,9 @@ It is not trying to become another full-screen productivity app. Bubbly is meant
 
 ## Product Demo
 
-[![Bubbly floating on a Mac desktop](web/assets/bubbly-demo-poster.png)](web/assets/bubbly-demo.mp4)
+Meet Bubbly at [bubbly.nareshsilla.com](https://bubbly.nareshsilla.com). It floats on the page as it does on a Mac.
 
-[Watch the Bubbly demo video](web/assets/bubbly-demo.mp4)
+[![Bubbly floating on a Mac desktop](web/assets/desktop.jpg)](web/assets/desktop.mp4)
 
 ## Why Bubbly Exists
 
@@ -32,7 +32,7 @@ Everything is intentionally small and lightweight. Bubbly should feel present, n
 
 Bubbly includes a small chat panel for quick questions, ideas, and friendly back-and-forth.
 
-Bubbly Free gives casual access with 50 free messages.
+Bubbly Free gives casual access with up to 50 free messages a day.
 
 Bubbly is designed to answer as itself. If you ask who it is, it should say it is Bubbly, not some random model name.
 
@@ -84,9 +84,7 @@ Advanced model selection is planned for later. For now, Bubbly keeps chat simple
 
 Bubbly is currently an early Mac app shared through a DMG.
 
-Download:
-
-`dist/Bubbly.dmg`
+Download it from [bubbly.nareshsilla.com/download](https://bubbly.nareshsilla.com/download/). It needs a Mac with Apple silicon and macOS 14 or later.
 
 Because this is an early friend build, Bubbly is not Apple-notarized yet. Apple notarization requires an Apple Developer account, which costs about $99/year, and Bubbly is not using that paid account yet.
 
@@ -109,6 +107,15 @@ Bubbly is still early, but already includes:
 - playful desktop effects
 - DMG packaging for sharing
 
+## The Website
+
+`web/` is a plain site with no build step. `python3 -m http.server --directory web` runs it.
+
+- `bubbly.js` draws and moves Bubbly with the same numbers as the app: the drawing follows `BubbleView.swift`, the wandering `FloatingBubbleController.swift`, and the sounds `BubbleSoundPlayer.swift`. When one of those changes in the app, change it here too.
+- `effects.js` is the rain, clouds, butterflies, cannon and sparkles from `EffectOverlayView.swift`.
+- `page.js` holds the settings, the chat panel, the right-click menu and the rest of the page. The chat on the site has four fixed answers and never calls the server.
+- To publish a new version of the app, replace `web/downloads/Bubbly-v1.dmg`.
+
 ## Product Direction
 
 Bubbly is becoming a small companion platform for the desktop.
@@ -118,7 +125,6 @@ Near-term ideas:
 - better effect animations
 - richer Bubbly expressions
 - cleaner onboarding
-- a public download page
 - optional advanced model selection
 - smoother update flow
 - more companion actions around the bubble
