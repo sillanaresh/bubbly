@@ -1,185 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="ocean">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Bubbly - Your tiny floating Mac companion</title>
-    <meta
-      name="description"
-      content="Bubbly is a tiny floating Mac companion that lives on your desktop, reacts to you, chats when needed, and adds playful little moments while you work."
-    >
+    <title>Bubbly: a small companion for your Mac</title>
+    <meta name="description" content="Bubbly floats on your Mac desktop, bounces when you click it, and opens a small chat when you need a quick answer. Meet it on this page first.">
+    <link rel="canonical" href="https://bubbly.nareshsilla.com/">
+    <meta property="og:title" content="Bubbly">
+    <meta property="og:description" content="A small companion that lives on your Mac desktop. Meet it on this page first.">
+    <meta property="og:image" content="https://bubbly.nareshsilla.com/assets/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://bubbly.nareshsilla.com/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#dcf0fb">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@600&amp;display=swap"
-      rel="stylesheet"
-    >
-    <link rel="stylesheet" href="tokens.css">
+    <link rel="preload" href="fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="modulepreload" href="page.js">
+    <link rel="modulepreload" href="bubbly.js">
+    <link rel="modulepreload" href="effects.js">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <header class="nav-slab" aria-label="Bubbly landing page">
-      <a class="slab-mark" href="#top" aria-label="Bubbly home">
-        <img src="assets/bubbly-app-icon.png" alt="" width="34" height="34">
-        <span>Bubbly</span>
-      </a>
-      <nav class="slab-nav" aria-label="Page sections">
-        <a href="#experience">Experience</a>
-        <a href="#modes">Modes</a>
-        <a href="#download">Install</a>
-      </nav>
-      <a class="nav-download" href="download/">Download</a>
-    </header>
+    <div id="air" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-    <main id="top">
-      <section class="hero-workbench" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="quiet-line">Your desktop companion</p>
-          <h1 id="hero-title">Bubbly</h1>
-          <p class="hero-subheadline">A soft little presence that lives on your Mac.</p>
-          <p class="hero-lede">
-            Bubbly floats while you work, reacts when you click it, keeps you
-            company, and opens into a lightweight chat assistant when you need a
-            quick answer.
-          </p>
-          <div class="hero-actions" aria-label="Primary actions">
-            <a class="button button-primary" href="download/">Download for Mac</a>
-            <a class="button button-quiet" href="#experience">Watch it drift</a>
+    <main>
+      <section class="hello">
+        <div class="seat">
+          <!-- The same drawing bubbly.js makes, so Bubbly is here from the first paint. -->
+          <div id="bubbly">
+            <button type="button" id="body" aria-label="Bubbly. Press to make it bounce."><svg viewBox="-68 -68 136 136" aria-hidden="true"><defs><radialGradient id="skin-0" gradientUnits="userSpaceOnUse" cx="-66" cy="-66" r="96" fr="8"><stop offset="0" stop-color="var(--skin-1)"/><stop offset=".5" stop-color="var(--skin-2)"/><stop offset="1" stop-color="var(--skin-3)"/></radialGradient></defs><g class="body"><circle r="66" fill="url(#skin-0)"/><circle r="66" fill="none" stroke="#fff" stroke-opacity=".56" stroke-width="4"/></g><circle cx="-31" cy="-35" r="15" fill="#fff" fill-opacity=".42"/><g class="eyes" transform="translate(0 -8)" fill="#0f2138"><rect class="eye" x="-28" y="-9.5" width="14" height="19" rx="7"/><circle class="shine" cx="-23" cy="-4.5" r="2" fill="#fff" fill-opacity=".88"/><rect class="eye" x="14" y="-9.5" width="14" height="19" rx="7"/><circle class="shine" cx="19" cy="-4.5" r="2" fill="#fff" fill-opacity=".88"/></g><g fill="#ff70a3" fill-opacity=".34"><circle cx="-28" cy="18" r="6"/><circle cx="28" cy="18" r="6"/></g><path d="M-13 13Q0 27 13 13" fill="none" stroke="#142b47" stroke-opacity=".88" stroke-width="4" stroke-linecap="round"/></svg></button>
+            <div id="badges"></div>
           </div>
-          <p class="supporting-note">Early tester build for friends.</p>
         </div>
-
-        <figure class="hero-media" aria-label="Bubbly demo video">
-          <video
-            class="product-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            poster="assets/bubbly-demo-poster.png"
-            fetchpriority="high"
-          >
-            <source src="assets/bubbly-demo.mp4" type="video/mp4">
-          </video>
-          <figcaption>
-            The actual app, floating on a Mac desktop with the companion and chat panel visible.
-          </figcaption>
-        </figure>
+        <h1 aria-label="Bubbly"><span aria-hidden="true"><b>B</b><b>u</b><b>b</b><b>b</b><b>l</b><b>y</b></span></h1>
+        <p class="lead">A small companion that lives on your Mac desktop.</p>
+        <a class="button is-main" href="download/">Download for Mac</a>
+        <p class="small">Free, for Macs with Apple silicon and macOS 14 or later</p>
+        <p class="hint">It lives on this page too. Click it, drag it, or <span class="mouse">right-click it</span><span class="touch">hold it</span>.</p>
       </section>
 
-      <section class="tour-section" id="experience" aria-labelledby="experience-title">
-        <div class="section-head">
-          <div>
-            <p class="quiet-line section-label">The experience</p>
-            <h2 id="experience-title">Present, playful, never in the way.</h2>
-          </div>
-          <p>
-            Bubbly gently breathes, blinks, bobs, and wanders around your
-            desktop. Drag it anywhere, pause it, hide it, or let it quietly
-            drift beside your work.
-          </p>
-        </div>
-      </section>
-
-      <section class="modes-section" id="modes" aria-labelledby="modes-title">
-        <div class="section-head compact">
-          <div>
-            <p class="quiet-line section-label">Make it yours</p>
-            <h2 id="modes-title">Choose how much personality you want.</h2>
-          </div>
-          <p>
-            Bubbly can stay calm, become a tiny chat companion, or bring
-            playful little effects onto the desktop for a quick break.
-            Playtime adds rain, clouds, butterflies, sparkles, and cannon
-            bursts; themes and moods change how Bubbly looks and feels.
-          </p>
-        </div>
-
-        <div class="mode-list" role="list">
-          <article class="mode-row" role="listitem">
-            <h3>Carefree</h3>
-            <p>Just Bubbly floating around, with no extra action icons.</p>
-          </article>
-          <article class="mode-row" role="listitem">
-            <h3>Chatty</h3>
-            <p>Open a compact chat panel when you want a quick answer.</p>
-          </article>
-          <article class="mode-row" role="listitem">
-            <h3>Playtime</h3>
-            <p>Trigger rain, clouds, butterflies, sparkles, and cannon bursts.</p>
-          </article>
-          <article class="mode-row" role="listitem">
-            <h3>Bubbly Max</h3>
-            <p>Chat plus every playful effect around the bubble.</p>
-          </article>
-          <article class="mode-row" role="listitem">
-            <h3>Themes and moods</h3>
-            <p>
-              Change colors, expressions, sounds, characters, and motion style
-              so Bubbly feels like it belongs on your screen.
-            </p>
-          </article>
-          <article class="mode-row" role="listitem">
-            <h3>Right-click controls</h3>
-            <p>
-              Right-click Bubbly to show, hide, pause, reset position, switch
-              modes, change themes, and quit cleanly.
-            </p>
-          </article>
-          <article class="mode-row" role="listitem">
-            <h3>Local-first feel</h3>
-            <p>
-              Preferences stay on your Mac. Chat only uses the network when you
-              send a message.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="download-panel" id="download" aria-labelledby="download-title">
+      <section class="settings" aria-labelledby="settings-title">
         <div>
-          <p class="quiet-line section-label">Download</p>
-          <h2 id="download-title">Try Bubbly on your Mac.</h2>
-          <p>
-            This is an early friend build, so Bubbly is not Apple-notarized
-            yet. Apple notarization needs a paid Apple Developer account, which
-            costs about $99/year. If macOS blocks it, click Done, then open
-            System Settings → Privacy & Security → Open Anyway for Bubbly. Do
-            not choose Move to Bin.
-          </p>
+          <h2 id="settings-title">Make it yours</h2>
+          <p>These are the app’s own settings. Try them on the Bubbly in front of you.</p>
         </div>
-        <a class="button button-primary" href="download/">Download for Mac</a>
+        <div class="card">
+          <fieldset class="row" data-key="mode"><legend>How much of it</legend><div class="options"></div><p class="now" aria-live="polite"></p></fieldset>
+          <fieldset class="row" data-key="theme"><legend>Colour <span class="now"></span></legend><div class="options"></div></fieldset>
+          <fieldset class="row" data-key="mood"><legend>Mood <span class="now"></span></legend><div class="options"></div></fieldset>
+          <fieldset class="row" data-key="character"><legend>Character <span class="now"></span></legend><div class="options"></div></fieldset>
+          <fieldset class="row" data-key="sound"><legend>Click sound</legend><div class="options"></div></fieldset>
+          <div class="row"><button type="button" id="pause" class="button">Pause</button> <button type="button" id="hide" class="button">Hide</button></div>
+        </div>
       </section>
 
-      <section class="hunt-strip" aria-label="Product Hunt">
-        <p>Following along?</p>
-        <a
-          class="hunt-link"
-          href="https://www.producthunt.com/products/bubbly-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-bubbly-6"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View Bubbly on Product Hunt"
-        >
-          View on Product Hunt
-        </a>
+      <section class="desk" aria-labelledby="desk-title">
+        <figure><video id="film" data-src="assets/desktop.mp4" poster="assets/desktop.jpg" width="1120" height="628" muted loop playsinline preload="none" aria-label="A recording of Bubbly drifting over a colourful Mac desktop and opening its chat"></video></figure>
+        <div>
+          <h2 id="desk-title">On a real desktop</h2>
+          <p>Bubbly floats over your windows and drifts a little now and then. It stays away from the top of the screen, where most apps keep their controls, and holds still while the chat is open.</p>
+          <p>Its place, colour and mood stay on your Mac. The chat uses the internet only when you send a message.</p>
+        </div>
+      </section>
+
+      <section class="install" aria-labelledby="install-title">
+        <h2 id="install-title">Bring it home</h2>
+        <p>This is an early build. Apple has not checked it yet, so your Mac asks you twice before it opens.</p>
+        <ol>
+          <li><p>Open the download and drag Bubbly to Applications.</p></li>
+          <li><p>Open Bubbly. Your Mac says it was not opened. Click <strong>Done</strong>, not Move to Bin.</p></li>
+          <li><p>In System Settings, open <strong>Privacy &amp; Security</strong>, scroll to Security and click <strong>Open Anyway</strong>.</p></li>
+        </ol>
+        <a class="button is-main" href="download/">Download for Mac</a>
       </section>
     </main>
 
-    <footer class="foot-marquee" aria-label="Footer">
-      <div class="foot-marquee-track" aria-hidden="true">
-        <span>Bubbly for Mac · tiny companion · soft but exact · early build ·</span>
-        <span>Bubbly for Mac · tiny companion · soft but exact · early build ·</span>
-      </div>
-      <p class="visually-hidden">
-        Bubbly is an early tester build. Expect small changes as it gets polished.
-      </p>
-      <p class="footer-note">Bubbly is an early tester build. Expect small changes as it gets polished.</p>
+    <footer>
+      <p>Made by <a href="https://nareshsilla.com/projects/bubbly">Naresh Silla</a></p>
+      <p><a href="https://github.com/sillanaresh/bubbly">Source code</a></p>
+      <p><a href="https://www.producthunt.com/products/bubbly-3?utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-bubbly-6">Product Hunt</a></p>
     </footer>
 
+    <canvas id="effects" aria-hidden="true" hidden></canvas>
+
+    <div id="chat" role="dialog" aria-label="Chat with Bubbly" hidden>
+      <div class="chat-head"><span class="face"></span><strong>Bubbly</strong><button type="button" class="close" aria-label="Close the chat"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div id="log" aria-live="polite"></div>
+      <div id="asks"></div>
+    </div>
+
+    <div id="menu" aria-label="Bubbly" hidden>
+      <button type="button" data-do="pause">Pause</button>
+      <button type="button" data-do="reset">Reset position</button>
+      <button type="button" data-do="hide">Hide</button>
+    </div>
+
+    <script type="module" src="page.js"></script>
     <script>
       window.va = window.va || function () {
         (window.vaq = window.vaq || []).push(arguments);
